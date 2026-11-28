@@ -58,6 +58,21 @@
 #         {{ dict(data, printer=printer) if printer is defined and printer else data }}
 #
 # Cool the bed when done (Kobra S1 Max only): the "Cool-down" tile shows how far it has got.
+#
+# Drag and drop a file (optional, UNTESTED in a real Home Assistant). A card that takes a
+# dropped .gcode / .gcode.3mf and sends it to anycubic.print_file, which UPLOADS AND STARTS
+# the print. The card waits for you to press "Upload and print" after the drop.
+#   1. Copy dashboards/anycubic-drop-card.js to /config/www/anycubic-drop-card.js
+#   2. Settings -> Dashboards -> three-dot menu -> Resources -> Add resource:
+#      URL /local/anycubic-drop-card.js, type "JavaScript module". Reload the browser.
+#   3. Add card -> Manual, and paste this, without the leading "# ". The printer is
+#      optional: with one Anycubic printer, delete that line. Otherwise it is the printer's
+#      device id, the last part of its page URL under Settings -> Devices & services.
+#      Admin users only, as print_file is.
+#
+# type: custom:anycubic-drop-card
+# title: Print a file
+# printer: <device id>
 
 
 title: Anycubic
